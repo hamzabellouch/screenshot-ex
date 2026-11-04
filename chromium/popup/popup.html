@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Capture screenshot</h1>
+    <button id="close" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+  </header>
+
+  <button class="pill" data-mode="area">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2" stroke-dasharray="3 2"/><circle cx="12" cy="12" r="3"/></svg>
+    Selected area
+  </button>
+  <button class="pill" data-mode="visible">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 2"/><circle cx="12" cy="12" r="3"/></svg>
+    Visible area
+  </button>
+  <button class="pill" data-mode="full">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9V5h4M16 5h4v4M20 15v4h-4M8 19H4v-4"/></svg>
+    Full page
+  </button>
+
+  <section class="opts">
+    <div class="group" role="radiogroup" aria-label="Resolution" id="scale">
+      <button data-v="1">1×</button><button data-v="2">2×</button><button data-v="3">3×</button><button data-v="4">4×</button>
+    </div>
+    <div class="group" role="radiogroup" aria-label="Format" id="format">
+      <button data-v="png">PNG</button><button data-v="jpeg">JPEG</button>
+    </div>
+  </section>
+  <p id="hint">Higher resolution makes sharper images and larger files.</p>
+</main>
+<script src="popup.js"></script>
+</body>
+</html>

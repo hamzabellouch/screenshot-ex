@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Screenshot Ex",
+  "version": "1.0.0",
+  "description": "Capture a selected area, the visible area, or the full page at up to 4x resolution.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "screenshot@tkno",
+      "strict_min_version": "127.0"
+    }
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "action": {
+    "default_title": "Screenshot Ex",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+S",
+        "mac": "Alt+Shift+S"
+      },
+      "description": "Toggle Screenshot Ex toolbar"
+    }
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "host_permissions": [
+    "<all_urls>"
+  ]
+}
