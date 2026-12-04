@@ -1,4 +1,4 @@
-# Privacy Policy - Screenshot Ex
+# Privacy Policy - Screenshot
 
 Last Updated: November 04, 2026
 
@@ -11,15 +11,15 @@ Last Updated: November 04, 2026
 
 ### 1. Executive Summary & Overview:
 
-Screenshot Ex is a modern, lightweight, and high-performance browser extension designed to capture pixel-perfect screenshots of selected areas, the visible viewport, or entire scrollable webpages at up to 4× resolution—featuring a draggable floating pill toolbar inspired by Figma's design tokens, instant keyboard shortcut (`Alt+Shift+S`), DevTools-powered native rendering, client-side PDF export, smart sticky header suppression, and a non-intrusive floating preview card with instant download and clipboard copy.
+Screenshot is a modern, lightweight, and high-performance browser extension designed to capture pixel-perfect screenshots of selected areas, the visible viewport, or entire scrollable webpages at up to 4× resolution—featuring a draggable floating pill toolbar inspired by Figma's design tokens, instant keyboard shortcut (`Alt+Shift+S`), DevTools-powered native rendering, client-side PDF export, smart sticky header suppression, and a non-intrusive floating preview card with instant download and clipboard copy.
 
 #### Core Privacy Commitment:
-Screenshot Ex operates **100% locally on your device**. We do **not** collect, store, transmit, share, or sell any personal data, captured images, URLs, webpage contents, browsing history, device identifiers, or IP addresses to external servers, analytics providers, or third parties.
+Screenshot operates **100% locally on your device**. We do **not** collect, store, transmit, share, or sell any personal data, captured images, URLs, webpage contents, browsing history, device identifiers, or IP addresses to external servers, analytics providers, or third parties.
 
 
 ### 2. Information Processed On-Device:
 
-To deliver its core screenshot capture, high-resolution rendering, and export capabilities, Screenshot Ex processes operations **strictly locally within your browser**:
+To deliver its core screenshot capture, high-resolution rendering, and export capabilities, Screenshot processes operations **strictly locally within your browser**:
 
 - **On-Demand Screenshot Capture:** When you initiate a capture (via the floating toolbar or action menu), the extension processes the visible viewport, selected bounding box, or full webpage strictly in local client memory. Captured image buffers are never uploaded, logged, or exposed to external services.
 - **DevTools Protocol & High-DPI Re-Rasterization (Chromium):** For scaled captures (1× to 4×), the extension communicates locally with the Chrome DevTools Protocol (`Page.captureScreenshot` and `Emulation.setDeviceMetricsOverride`) to re-rasterize vectors and text at true hardware resolution. The debugging session is immediately detached once the screenshot is acquired.
@@ -32,7 +32,7 @@ To deliver its core screenshot capture, high-resolution rendering, and export ca
 
 ### 3. Permissions Used & Their Purposes:
 
-Screenshot Ex adheres to the principle of least privilege and requests only the minimal permissions required for operation:
+Screenshot adheres to the principle of least privilege and requests only the minimal permissions required for operation:
 
 **A. Active Tab (`activeTab`)**
 - **Purpose:** Grants temporary permission to access the current active tab when you explicitly activate the extension (via click or `Alt+Shift+S`) to measure document dimensions and capture the screen.
@@ -55,7 +55,7 @@ Screenshot Ex adheres to the principle of least privilege and requests only the 
 
 ### 4. Safety & Content Handling Policy:
 
-Screenshot Ex complies strictly with modern browser extension security standards:
+Screenshot complies strictly with modern browser extension security standards:
 
 - **Strict Local Isolation:** The extension executes exclusively within the local browser runtime. No remote scripts (`eval`, remote script injection, or external CDN dependencies) are ever loaded or executed.
 - **Isolated Shadow DOM Architecture:** Both the floating pill toolbar (`screenshot-ex-toolbar-host`) and the preview card (`hires-shot-host`) are encapsulated within closed-boundary Shadow DOM trees, completely shielding them from host webpage styles and preventing style leakage into the host site.
@@ -66,28 +66,28 @@ Screenshot Ex complies strictly with modern browser extension security standards
 ### 5. Data Sharing, Analytics & Advertising:
 
 - **No Data Sharing:** Zero user data, screenshots, or browsing information leaves your browser.
-- **No Third-Party Analytics / Telemetry:** Screenshot Ex contains no tracking SDKs, Google Analytics, telemetry beacons, or behavioral monitoring tools.
-- **No Advertisements:** Screenshot Ex does not inject, display, or monetize advertisements of any kind.
+- **No Third-Party Analytics / Telemetry:** Screenshot contains no tracking SDKs, Google Analytics, telemetry beacons, or behavioral monitoring tools.
+- **No Advertisements:** Screenshot does not inject, display, or monetize advertisements of any kind.
 
 
 ### 6. Data Retention & Lifecycle:
 
-- **Zero Data Retention:** Because Screenshot Ex does not collect or log personal data or browsing activity, there is no user data retained on any external server or database.
+- **Zero Data Retention:** Because Screenshot does not collect or log personal data or browsing activity, there is no user data retained on any external server or database.
 - **Immediate In-Memory Cleanup:** Image buffers, canvas contexts, and DOM nodes are immediately destroyed and garbage collected when the preview card or toolbar is closed.
-- **Complete Removal:** Uninstalling or disabling Screenshot Ex instantly ceases all script execution and removes all extension files and local settings.
+- **Complete Removal:** Uninstalling or disabling Screenshot instantly ceases all script execution and removes all extension files and local settings.
 
 
 ### 7. Managing Permissions & User Rights:
 
-You maintain full control over Screenshot Ex. You may clear local data, disable, or remove the extension at any time via your browser settings:
+You maintain full control over Screenshot. You may clear local data, disable, or remove the extension at any time via your browser settings:
 
-- **Chromium Browsers (Chrome, Edge, Brave, Opera, Vivaldi):** Navigate to `chrome://extensions/` (or `edge://extensions/`), locate **Screenshot Ex**, and toggle it off or click **Remove**.
-- **Mozilla Firefox:** Navigate to `about:addons` > **Extensions**, locate **Screenshot Ex**, and choose **Disable** or **Remove**.
+- **Chromium Browsers (Chrome, Edge, Brave, Opera, Vivaldi):** Navigate to `chrome://extensions/` (or `edge://extensions/`), locate **Screenshot**, and toggle it off or click **Remove**.
+- **Mozilla Firefox:** Navigate to `about:addons` > **Extensions**, locate **Screenshot**, and choose **Disable** or **Remove**.
 
 
 ### 8. Contact & Support:
 
-If you have any questions, suggestions, or concerns regarding this Privacy Policy or the security of Screenshot Ex, please contact:  
+If you have any questions, suggestions, or concerns regarding this Privacy Policy or the security of Screenshot, please contact:  
 **Email:** hamzabellouchcontact@gmail.com  
 **GitHub:** [https://github.com/hamzabellouch/screenshot-ex](https://github.com/hamzabellouch/screenshot-ex)
 
@@ -96,7 +96,7 @@ If you have any questions, suggestions, or concerns regarding this Privacy Polic
 
 
 
-# سياسة الخصوصية - Screenshot Ex
+# سياسة الخصوصية - Screenshot
 
 آخر تحديث: ٠٤ نوفمبر ٢٠٢٦
 
@@ -109,15 +109,15 @@ If you have any questions, suggestions, or concerns regarding this Privacy Polic
 
 ### ١. الملخص التنفيذي والنظرة العامة:
 
-إضافة Screenshot Ex هي إضافة متصفح حديثة وعالية الأداء، صُممت لالتقاط لقطات شاشة فائقة الدقة لمنطقة محددة، أو الجزء المرئي من الصفحة، أو كامل الصفحة الطويلة القابلة للتمرير بدقة تصل إلى 4×—مع شريط أدوات عائم وقابل للسحب مستوحى من نظام تصميم Figma، واختصار سريع للوحة المفاتيح (`Alt+Shift+S`)، وتصيير حقيقي عالي الدقة عبر بروتوكول DevTools دون تشويش التكبير الاصطناعي، وتصدير مباشر لملفات PDF محلياً، وإخفاء ذكي للعناصر الثابتة أثناء التمرير، وبطاقة معاينة عائمة تتيح التنزيل الفوري والنسخ إلى الحافظة.
+إضافة Screenshot هي إضافة متصفح حديثة وعالية الأداء، صُممت لالتقاط لقطات شاشة فائقة الدقة لمنطقة محددة، أو الجزء المرئي من الصفحة، أو كامل الصفحة الطويلة القابلة للتمرير بدقة تصل إلى 4×—مع شريط أدوات عائم وقابل للسحب مستوحى من نظام تصميم Figma، واختصار سريع للوحة المفاتيح (`Alt+Shift+S`)، وتصيير حقيقي عالي الدقة عبر بروتوكول DevTools دون تشويش التكبير الاصطناعي، وتصدير مباشر لملفات PDF محلياً، وإخفاء ذكي للعناصر الثابتة أثناء التمرير، وبطاقة معاينة عائمة تتيح التنزيل الفوري والنسخ إلى الحافظة.
 
 #### الالتزام الأساسي بالخصوصية:
-تعمل إضافة Screenshot Ex **بنسبة ١٠٠٪ محلياً داخل متصفحك**. نحن **لا نجمع**، ولا نخزن، ولا ننقل، ولا نشارك، ولا نبيع أي بيانات شخصية، أو لقطات شاشة، أو روابط صفحات، أو سجل تصفح، أو معرفات أجهزة، أو عناوين IP إلى أي خوادم تحليلات خارجية أو أطراف ثالثة.
+تعمل إضافة Screenshot **بنسبة ١٠٠٪ محلياً داخل متصفحك**. نحن **لا نجمع**، ولا نخزن، ولا ننقل، ولا نشارك، ولا نبيع أي بيانات شخصية، أو لقطات شاشة، أو روابط صفحات، أو سجل تصفح، أو معرفات أجهزة، أو عناوين IP إلى أي خوادم تحليلات خارجية أو أطراف ثالثة.
 
 
 ### ٢. المعلومات والعمليات التي تتم معالجتها محلياً:
 
-لأداء وظائفها الأساسية في التقاط الشاشة بدقة فائقة وتصديرها، تقوم إضافة Screenshot Ex بالعمليات التالية **محلياً وحصرياً داخل متصفحك**:
+لأداء وظائفها الأساسية في التقاط الشاشة بدقة فائقة وتصديرها، تقوم إضافة Screenshot بالعمليات التالية **محلياً وحصرياً داخل متصفحك**:
 
 * **التقاط لقطات الشاشة عند الطلب:** عند تفعيل الالتقاط عبر شريط الأدوات أو قائمة الإضافة، تتم معالجة الإطار المرئي، أو المنطقة المحددة، أو كامل الصفحة داخل الذاكرة المحلية للجهاز فقط، دون رفع أو إرسال أي صورة إلى خوادم خارجية.
 * **إعادة تصيير الصفحة بدقة عالية عبر DevTools (كروميوم):** عند اختيار دقة مضاعفة (من 1× إلى 4×)، تتواصل الإضافة محلياً مع بروتوكول Chrome DevTools لإعادة تصيير المتجهات والنصوص بدقة شاشة حقيقية، ثم يتم فصل جلسة الفحص فور اكتمال اللقطة.
@@ -130,7 +130,7 @@ If you have any questions, suggestions, or concerns regarding this Privacy Polic
 
 ### ٣. الأذونات المستخدمة وأغراضها:
 
-تلتزم Screenshot Ex بمبدأ الحد الأدنى من الصلاحيات ولا تطلب إلا الأذونات الضرورية لعملها:
+تلتزم Screenshot بمبدأ الحد الأدنى من الصلاحيات ولا تطلب إلا الأذونات الضرورية لعملها:
 
 **أ. التبويب النشط (`activeTab`)**
 * **الغرض:** الحصول على إذن مؤقت للوصول إلى التبويب الحالي النشط عند تفعيل الإضافة صراحةً (بالنقر أو بالاختصار `Alt+Shift+S`) لقياس أبعاد الصفحة والتقاط الشاشة.
@@ -153,7 +153,7 @@ If you have any questions, suggestions, or concerns regarding this Privacy Polic
 
 ### ٤. سياسة الأمان والتعامل مع المحتوى:
 
-تلتزم إضافة Screenshot Ex بالمعايير الصارمة لأمان المتصفحات:
+تلتزم إضافة Screenshot بالمعايير الصارمة لأمان المتصفحات:
 
 * **العزل المحلي التام:** تعمل الإضافة حصرياً داخل بيئة المتصفح المحلية. لا يتم تنزيل أو تنفيذ أي سكربتات أو أكواد برمجية خارجية (`eval` أو روابط CDN خارجية).
 * **عزل كامل عبر Shadow DOM:** شريط الأدوات العائم (`screenshot-ex-toolbar-host`) وبطاقة المعاينة (`hires-shot-host`) محاطان بأشجار Shadow DOM مغلقة، مما يمنع تعارض أنماط CSS أو سكربتات صفحة الويب الأصلية مع الإضافة والعكس.
@@ -164,27 +164,27 @@ If you have any questions, suggestions, or concerns regarding this Privacy Polic
 ### ٥. مشاركة البيانات والتحليلات والإعلانات:
 
 * **عدم مشاركة البيانات:** لا تغادر أي صور، أو لقطات شاشة، أو بيانات تصفح جهازك على الإطلاق.
-* **عدم وجود تحليلات أو تتبع من جهات خارجية:** لا تحتوي إضافة Screenshot Ex على أي مكتبات تتبع، أو Google Analytics، أو خدمات Telemetry، أو أدوات تقارير خارجية.
+* **عدم وجود تحليلات أو تتبع من جهات خارجية:** لا تحتوي إضافة Screenshot على أي مكتبات تتبع، أو Google Analytics، أو خدمات Telemetry، أو أدوات تقارير خارجية.
 * **خالية تماماً من الإعلانات:** لا تعرض الإضافة أو تحقن أو تروّج لأي نوع من الإعلانات التجارية أو السلوكية.
 
 
 ### ٦. الاحتفاظ بالبيانات ودورة حياتها:
 
-* **عدم الاحتفاظ بالبيانات:** نظراً لأن إضافة Screenshot Ex لا تجمع ولا تسجل أي بيانات شخصية أو سجلات تصفح، فإنه لا توجد أي بيانات للمستخدم يتم الاحتفاظ بها على أي خوادم أو مساحات تخزين دائمة.
+* **عدم الاحتفاظ بالبيانات:** نظراً لأن إضافة Screenshot لا تجمع ولا تسجل أي بيانات شخصية أو سجلات تصفح، فإنه لا توجد أي بيانات للمستخدم يتم الاحتفاظ بها على أي خوادم أو مساحات تخزين دائمة.
 * **مسح فوري من الذاكرة:** يتم إفراغ وتدمير مصفوفات الصور ومكونات الواجهة من الذاكرة المؤقتة (RAM) فور إغلاق بطاقة المعاينة أو شريط الأدوات.
-* **الحذف الكامل:** يؤدي تعطيل أو إلغاء تثبيت إضافة Screenshot Ex إلى إزالة كافة ملفات الإضافة وتفضيلاتها فوراً وبشكل دائم.
+* **الحذف الكامل:** يؤدي تعطيل أو إلغاء تثبيت إضافة Screenshot إلى إزالة كافة ملفات الإضافة وتفضيلاتها فوراً وبشكل دائم.
 
 
 ### ٧. إدارة الأذونات وحقوق المستخدم:
 
-تحتفظ بالتحكم الكامل في إضافة Screenshot Ex، ويمكنك تعطيلها أو إزالتها في أي وقت من خلال إعدادات المتصفح:
+تحتفظ بالتحكم الكامل في إضافة Screenshot، ويمكنك تعطيلها أو إزالتها في أي وقت من خلال إعدادات المتصفح:
 
-* **متصفحات كروميوم (Chrome، Edge، Brave، Opera، Vivaldi):** توجه إلى `chrome://extensions/` (أو `edge://extensions/`)، ثم ابحث عن **Screenshot Ex** وقم بإيقاف تفعيلها أو الضغط على **إزالة (Remove)**.
-* **متصفح موزيلا فايرفوكس (Firefox):** توجه إلى `about:addons` ثم قسم **الملحقات (Extensions)**، وابحث عن **Screenshot Ex** واختر **تعطيل (Disable)** أو **إزالة (Remove)**.
+* **متصفحات كروميوم (Chrome، Edge، Brave، Opera، Vivaldi):** توجه إلى `chrome://extensions/` (أو `edge://extensions/`)، ثم ابحث عن **Screenshot** وقم بإيقاف تفعيلها أو الضغط على **إزالة (Remove)**.
+* **متصفح موزيلا فايرفوكس (Firefox):** توجه إلى `about:addons` ثم قسم **الملحقات (Extensions)**، وابحث عن **Screenshot** واختر **تعطيل (Disable)** أو **إزالة (Remove)**.
 
 
 ### ٨. التواصل والدعم:
 
-إذا كانت لديك أي أسئلة أو استفسارات أو ملاحظات بخصوص سياسة الخصوصية هذه أو أمان إضافة Screenshot Ex، يُرجى التواصل معنا عبر:  
+إذا كانت لديك أي أسئلة أو استفسارات أو ملاحظات بخصوص سياسة الخصوصية هذه أو أمان إضافة Screenshot، يُرجى التواصل معنا عبر:  
 **البريد الإلكتروني:** hamzabellouchcontact@gmail.com  
 **مستودع GitHub:** [https://github.com/hamzabellouch/screenshot-ex](https://github.com/hamzabellouch/screenshot-ex)

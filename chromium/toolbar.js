@@ -1,4 +1,4 @@
-// Screenshot Ex — Floating Pill Toolbar
+// Screenshot — Floating Pill Toolbar
 // Built in the exact style, tokens, and architecture of Figma's h2d_toolbar
 
 (() => {
@@ -6,7 +6,8 @@
   const existing = document.getElementById(HOST_ID);
   if (existing) {
     if (existing.style.display === 'none') {
-      existing.style.display = '';
+      existing.style.removeProperty('display');
+      existing.dispatchEvent(new CustomEvent('screenshot-ex-reset'));
     } else {
       existing.remove();
     }
@@ -441,13 +442,13 @@
     </style>
 
     <div class="h2d-wrapper" id="wrapper">
-      <div class="h2d-toolbar" id="toolbar" role="toolbar" aria-label="Screenshot Ex Toolbar">
+      <div class="h2d-toolbar" id="toolbar" role="toolbar" aria-label="Screenshot Toolbar">
         <!-- Main Actions View -->
         <div id="view-actions" style="display: flex; align-items: stretch; width: 100%; height: 100%;">
           <!-- Brand Segment -->
           <div class="h2d-brand" id="brand-handle" title="Drag to move. It snaps to the top or bottom.">
             <span id="brand-icon"></span>
-            <span class="h2d-brand-title">Screenshot Ex</span>
+            <span class="h2d-brand-title">Screenshot</span>
           </div>
 
           <!-- Tools Segment -->
@@ -621,10 +622,29 @@
     }
   }
 
-  // Close toolbar with fade animation
-  const closeToolbar = () => {
+  // Clean up all window listeners and observers when toolbar is closed or removed externally
+  let cleanedUp = false;
+  let removalObserver = null;
+  const onResize = () => {
+    if (!isDragging) applyDockPosition();
+  };
+  function cleanup() {
+    if (cleanedUp) return;
+    cleanedUp = true;
     window.removeEventListener('keydown', onKeyDown, true);
     window.removeEventListener('mousedown', onDocClick, true);
+    window.removeEventListener('resize', onResize);
+    if (animationFrame !== null) {
+      cancelAnimationFrame(animationFrame);
+      animationFrame = null;
+    }
+    removalObserver?.disconnect();
+    removalObserver = null;
+  }
+
+  // Close toolbar with fade animation
+  const closeToolbar = () => {
+    cleanup();
     toolbar.style.animation = `fade ${g.durationFadeMs}ms ease-out forwards`;
     setTimeout(() => host.remove(), g.durationFadeMs);
   };
@@ -650,7 +670,7 @@
       }).catch(err => {
         host.style.removeProperty('display');
         showView('actions');
-        console.error('Screenshot Ex: could not reach the extension background', err);
+        console.error('Screenshot: could not reach the extension background', err);
       });
     }, 120);
   }
@@ -668,7 +688,7 @@
     }).catch(err => {
       host.style.removeProperty('display');
       showView('actions');
-      console.error('Screenshot Ex: could not reach the extension background', err);
+      console.error('Screenshot: could not reach the extension background', err);
     });
   };
 
@@ -817,9 +837,12 @@
   brandHandle.addEventListener('pointerup', onDragEnd);
   brandHandle.addEventListener('pointercancel', onDragEnd);
 
-  window.addEventListener('resize', () => {
-    if (!isDragging) applyDockPosition();
+  window.addEventListener('resize', onResize);
+
+  removalObserver = new MutationObserver(() => {
+    if (!host.isConnected) cleanup();
   });
+  removalObserver.observe(document.documentElement, { childList: true });
 
   // Background asks the toolbar to leave the 'Capturing...' view (after a failure or a cancelled selection)
   host.addEventListener('screenshot-ex-reset', () => showView('actions'));

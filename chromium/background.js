@@ -30,6 +30,8 @@ chrome.action.onClicked.addListener(async tab => {
 });
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+const activeTabs = new Set();
+const badgeTimers = new Map();
 
 async function exec(tabId, func, args = []) {
   const [res] = await chrome.scripting.executeScript({ target: { tabId }, func, args });
@@ -37,11 +39,26 @@ async function exec(tabId, func, args = []) {
 }
 
 function badge(tabId, text, color = '#2563eb') {
+  if (!tabId) return;
+  const prev = badgeTimers.get(tabId);
+  if (prev) { clearTimeout(prev); badgeTimers.delete(tabId); }
   chrome.action.setBadgeBackgroundColor({ tabId, color });
   chrome.action.setBadgeText({ tabId, text });
 }
 
+function clearBadgeLater(tabId, ms = 3500) {
+  if (!tabId) return;
+  const prev = badgeTimers.get(tabId);
+  if (prev) clearTimeout(prev);
+  badgeTimers.set(tabId, setTimeout(() => {
+    badgeTimers.delete(tabId);
+    chrome.action.setBadgeText({ tabId, text: '' });
+  }, ms));
+}
+
 async function run({ tabId, mode, scale, format }) {
+  if (activeTabs.has(tabId)) return;
+  activeTabs.add(tabId);
   const capFormat = format === 'pdf' ? 'jpeg' : format;   // PDF embeds a high-quality JPEG
   try {
     badge(tabId, '…');
@@ -92,8 +109,10 @@ async function run({ tabId, mode, scale, format }) {
     badge(tabId, '!', '#dc2626');
     try { await exec(tabId, restoreToolbar); } catch {}
     try { await exec(tabId, showError, [e?.message || String(e)]); } catch {}   // show the real reason on the page
+  } finally {
+    activeTabs.delete(tabId);
   }
-  setTimeout(() => badge(tabId, ''), 3500);
+  clearBadgeLater(tabId, 3500);
 }
 
 function clampScale(req, w, h) {
@@ -171,14 +190,18 @@ async function captureNative(tabId, mode, format) {
     await sleep(250);
     const info = await exec(tabId, getPageInfo);
     const bm = await toBitmap(await capVis(winId, 'png'));
-    const k = bm.width / info.innerW;
-    const x0 = Math.max(0, Math.min(bm.width - 1, Math.round((rect.x - info.sx) * k)));
-    const y0 = Math.max(0, Math.min(bm.height - 1, Math.round((rect.y - info.sy) * k)));
-    const w = Math.max(1, Math.min(bm.width - x0, Math.round(rect.width * k)));
-    const h = Math.max(1, Math.min(bm.height - y0, Math.round(rect.height * k)));
-    const cv = new OffscreenCanvas(w, h);
-    cv.getContext('2d').drawImage(bm, x0, y0, w, h, 0, 0, w, h);
-    return { data: await canvasToB64(cv, mime), n: round2(k) };
+    try {
+      const k = bm.width / info.innerW;
+      const x0 = Math.max(0, Math.min(bm.width - 1, Math.round((rect.x - info.sx) * k)));
+      const y0 = Math.max(0, Math.min(bm.height - 1, Math.round((rect.y - info.sy) * k)));
+      const w = Math.max(1, Math.min(bm.width - x0, Math.round(rect.width * k)));
+      const h = Math.max(1, Math.min(bm.height - y0, Math.round(rect.height * k)));
+      const cv = new OffscreenCanvas(w, h);
+      cv.getContext('2d').drawImage(bm, x0, y0, w, h, 0, 0, w, h);
+      return { data: await canvasToB64(cv, mime), n: round2(k) };
+    } finally {
+      bm.close?.();
+    }
   }
 
   // Full page: scroll and stitch.
@@ -187,6 +210,7 @@ async function captureNative(tabId, mode, format) {
     await sleep(250);
     const info = await exec(tabId, getPageInfo);
     const vh = info.innerH, fullH = info.fullH;
+    if (!(vh > 0) || !(fullH > 0)) throw new Error('Page has no visible dimensions');
     const slices = Math.max(1, Math.ceil(fullH / vh));
     let cv = null, ctx = null, k = 1, s = 1;
 
@@ -287,7 +311,7 @@ async function save(b64, tab, mode, n, format) {
   try { host = new URL(tab.url).hostname.replace(/^www\./, ''); } catch {}
   const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
   const ext = format === 'jpeg' ? 'jpg' : format === 'pdf' ? 'pdf' : 'png';
-  const mime = format === 'jpeg' ? 'image/jpeg' : 'image/png';
+  const mime = (format === 'jpeg' || format === 'pdf') ? 'image/jpeg' : 'image/png';
   const name = `${host}_${mode}_${+n.toFixed(2)}x_${stamp}.${ext}`;
   // Always show the preview dialog; the user picks Download or Copy.
   const meta = { scale: +n.toFixed(2) };
@@ -351,7 +375,7 @@ function restoreToolbar() {
 
 function showError(msg) {
   const el = document.createElement('div');
-  el.textContent = 'Screenshot Ex: ' + msg;
+  el.textContent = 'Screenshot: ' + msg;
   el.style.cssText = 'all:initial;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:min(90vw,560px);padding:10px 16px;border-radius:10px;background:#2c2c2c;color:#fff;border:1px solid #f24822;font:13px/1.4 system-ui,sans-serif;z-index:2147483647;box-shadow:0 8px 32px rgba(0,0,0,.45);';
   document.documentElement.appendChild(el);
   setTimeout(() => el.remove(), 8000);
@@ -408,6 +432,7 @@ function selectArea() {
     window.addEventListener('keydown', onKey, true);
 
     ov.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
       dragging = true; sx = e.clientX; sy = e.clientY; ov.setPointerCapture(e.pointerId);
       box.style.display = 'block'; ov.style.background = 'transparent';
       box.style.boxShadow = '0 0 0 100vmax rgba(0,0,0,.35)';
@@ -420,8 +445,14 @@ function selectArea() {
       r = { x: x + scrollX, y: y + scrollY, width: w, height: h };
     });
     ov.addEventListener('pointerup', () => {
+      if (!dragging) return;
       dragging = false;
       finish(r && r.width > 4 && r.height > 4 ? r : null);
+    });
+    ov.addEventListener('pointercancel', () => {
+      if (!dragging) return;
+      dragging = false;
+      finish(null);
     });
   });
 }
@@ -489,19 +520,25 @@ function showPreview(b64, mime, filename, meta) {
   const $ = s => root.querySelector(s);
   const canvas = $('canvas'), info = $('.info'), dl = $('.dl'), cp = $('.cp');
   let bitmap = null;
-  const close = () => host.remove();
+  const close = () => { bitmap?.close?.(); bitmap = null; host.remove(); };
   $('.x').onclick = close;
   // Esc closes the card only while focus is inside it, so the page's own Esc handling is untouched.
   root.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
 
-  createImageBitmap(blob).then(bm => {
+  const bitmapReady = createImageBitmap(blob).then(bm => {
+    if (!host.isConnected) { bm.close?.(); return null; }
     bitmap = bm;
     canvas.width = bm.width; canvas.height = bm.height;
     canvas.getContext('2d').drawImage(bm, 0, 0);
     info.textContent = `${bm.width} × ${bm.height} px · ${meta.scale}×${pdfBlob ? ' · PDF' : ''}`;
-  }).catch(() => { info.textContent = 'Preview unavailable. Download still works.'; });
+    return bm;
+  }).catch(() => { info.textContent = 'Preview unavailable. Download still works.'; return null; });
 
-  $('.thumb').onclick = () => { window.open(URL.createObjectURL(pdfBlob || blob), '_blank', 'noopener'); };
+  $('.thumb').onclick = () => {
+    const url = URL.createObjectURL(pdfBlob || blob);
+    window.open(url, '_blank', 'noopener');
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  };
 
   dl.onclick = () => {
     const a = document.createElement('a');
@@ -514,10 +551,12 @@ function showPreview(b64, mime, filename, meta) {
 
   async function pngBlob() {
     if (mime === 'image/png') return blob;
+    const bm = bitmap || await bitmapReady;
+    if (!bm) throw new Error('Image not ready');
     const c = document.createElement('canvas');
-    c.width = bitmap.width; c.height = bitmap.height;
-    c.getContext('2d').drawImage(bitmap, 0, 0);
-    return new Promise(r => c.toBlob(r, 'image/png'));
+    c.width = bm.width; c.height = bm.height;
+    c.getContext('2d').drawImage(bm, 0, 0);
+    return new Promise((resolve, reject) => c.toBlob(b => b ? resolve(b) : reject(new Error('PNG encode failed')), 'image/png'));
   }
   cp.onclick = async () => {
     try {
@@ -529,7 +568,8 @@ function showPreview(b64, mime, filename, meta) {
     const label = btn.querySelector('span');
     const old = btn.dataset.label || label.textContent;
     btn.dataset.label = old; label.textContent = text;
-    setTimeout(() => { label.textContent = old; }, 1600);
+    if (btn._flashTimer) clearTimeout(btn._flashTimer);
+    btn._flashTimer = setTimeout(() => { label.textContent = old; btn._flashTimer = null; }, 1600);
   }
   dl.focus();
 }

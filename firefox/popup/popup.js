@@ -1,5 +1,5 @@
 const api = globalThis.browser ?? globalThis.chrome;
-const state = { scale: '2', format: 'png' };
+const state = { v: 2, scale: '0', format: 'png' };
 
 function paint(id, value) {
   document.querySelectorAll(`#${id} button`).forEach(b =>
@@ -28,6 +28,9 @@ document.querySelectorAll('.pill').forEach(btn => btn.addEventListener('click', 
 
 (async () => {
   const { shotPrefs } = await api.storage.local.get('shotPrefs');
-  if (shotPrefs) Object.assign(state, shotPrefs);
+  if (shotPrefs) {
+    if (shotPrefs.v === 2 && shotPrefs.scale !== undefined) state.scale = String(shotPrefs.scale);
+    if (shotPrefs.format) state.format = shotPrefs.format;
+  }
   paint('scale', state.scale); paint('format', state.format);
 })();

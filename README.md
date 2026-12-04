@@ -1,8 +1,8 @@
-# Screenshot Ex
+# Screenshot
 
 A modern, lightweight, and high-performance browser extension that captures pixel-perfect screenshots of selected areas, the visible viewport, or entire scrollable webpages at up to 4× resolution—featuring a sleek draggable pill toolbar inspired by Figma's design system, instant keyboard shortcut (`Alt+Shift+S`), DevTools-powered native rendering without upscaling blur, client-side PDF export, smart sticky element suppression, and a non-intrusive floating preview card with instant download and clipboard copy.
 
-<img width="2752" height="1536" alt="Screenshot Ex" src="https://github.com/user-attachments/assets/ba6ab128-0c13-4071-a967-5ddcb9f8fa1f" />
+<img width="2752" height="1536" alt="Screenshot" src="https://github.com/user-attachments/assets/ba6ab128-0c13-4071-a967-5ddcb9f8fa1f" />
 
 Compatible with all major browsers: **Chrome, Brave, Edge, Opera, Vivaldi (Chromium-based)** and **Mozilla Firefox (and Zen Browser / LibreWolf)**.
 
@@ -131,7 +131,7 @@ firefox/
 
 1. **Launching the Toolbar:**
    - Press **`Alt+Shift+S`** on your keyboard on any webpage to immediately toggle the floating toolbar.
-   - Or click the **Screenshot Ex** icon in your browser toolbar or extension action menu.
+   - Or click the **Screenshot** icon in your browser toolbar or extension action menu.
 2. **Selecting a Capture Mode:**
    - Click **Selected area**: Drag your cursor to outline any rectangle on the page. Release to capture (press `Esc` to cancel).
    - Click **Visible area**: Instantly captures the currently visible portion of the webpage.
@@ -159,7 +159,7 @@ firefox/
 - **CSP-Resilient Design:** Icons and preview thumbnails are drawn directly onto HTML5 `<canvas>` elements via `createImageBitmap`, ensuring consistent rendering even on websites with strict `img-src` Content Security Policies.
 
 > [!NOTE]
-> When capturing at 1× to 4× scale in Chromium browsers, Chrome temporarily attaches the DevTools protocol to re-rasterize vectors and typography at higher DPI, which briefly displays a standard browser notice ("Screenshot Ex started debugging this browser"). To capture without any notice banner, select the **Native** resolution mode in Settings.
+> When capturing at 1× to 4× scale in Chromium browsers, Chrome temporarily attaches the DevTools protocol to re-rasterize vectors and typography at higher DPI, which briefly displays a standard browser notice ("Screenshot started debugging this browser"). To capture without any notice banner, select the **Native** resolution mode in Settings.
 
 
 

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Screenshot Ex",
-  "version": "1.0.0",
+  "name": "Screenshot",
+  "version": "1.5.0",
   "description": "Capture a selected area, the visible area, or the full page at up to 4x resolution.",
   "minimum_chrome_version": "110",
   "permissions": [
@@ -11,7 +11,7 @@
     "debugger"
   ],
   "action": {
-    "default_title": "Screenshot Ex",
+    "default_title": "Screenshot",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",
@@ -24,7 +24,7 @@
         "default": "Alt+Shift+S",
         "mac": "Alt+Shift+S"
       },
-      "description": "Toggle Screenshot Ex toolbar"
+      "description": "Toggle Screenshot toolbar"
     }
   },
   "background": {
