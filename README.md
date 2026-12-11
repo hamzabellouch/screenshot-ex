@@ -2,7 +2,7 @@
 
 A modern, lightweight, and high-performance browser extension that captures pixel-perfect screenshots of selected areas, the visible viewport, or entire scrollable webpages at up to 4× resolution—featuring a sleek draggable pill toolbar inspired by Figma's design system, instant keyboard shortcut (`Alt+Shift+S`), DevTools-powered native rendering without upscaling blur, client-side PDF export, smart sticky element suppression, and a non-intrusive floating preview card with instant download and clipboard copy.
 
-<img width="2752" height="1536" alt="Screenshot" src="https://github.com/user-attachments/assets/6a3ee43a-3ad9-4908-a701-3b7fcc024827" />
+<img width="6000" height="3375" alt="Screenshot" src="https://github.com/user-attachments/assets/e15aed68-a21c-45d2-98b3-d385b0ad084c" />
 
 Compatible with all major browsers: **Chrome, Brave, Edge, Opera, Vivaldi (Chromium-based)** and **Mozilla Firefox (and Zen Browser / LibreWolf)**.
 
